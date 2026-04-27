@@ -24,7 +24,10 @@ defmodule InfinityOne.Client do
   ## Transports
 
   - `InfinityOne.Client.Transport.Mock` — default; returns payload as result; no network calls.
-  - `InfinityOne.Client.Transport.HTTP` — stubbed; returns `{:error, :not_implemented}` until wired.
+  - `InfinityOne.Client.Transport.HTTP` — posts JSON to `config.webhook_url` via HTTP.
+    Returns `{:ok, %{status: n}}` on 2xx, `{:error, %{http_status: n, body: str}}` on
+    non-2xx, `{:error, {:network_error, reason}}` on connection/timeout failure,
+    or `{:error, :missing_webhook_url}` when no URL is configured.
   """
 
   alias InfinityOne.Client.{Config, Message}
