@@ -80,11 +80,11 @@ defmodule InfinityOne.ClientTest do
       refute Map.has_key?(payload, "attachments")
     end
 
-    test "HTTP transport returns not_implemented" do
+    test "HTTP transport returns :missing_webhook_url when no URL configured" do
       config = Config.new(transport: InfinityOne.Client.Transport.HTTP)
       message = Message.new(text: "test")
 
-      assert {:error, :not_implemented} = Client.send_message(config, message)
+      assert {:error, :missing_webhook_url} = Client.send_message(config, message)
     end
   end
 end
